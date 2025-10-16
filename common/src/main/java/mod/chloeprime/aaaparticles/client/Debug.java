@@ -32,7 +32,7 @@ public enum Debug {
     public static final boolean DEBUG_ENABLED = Platform.isDevelopmentEnvironment() || Boolean.getBoolean("mod.chloeprime.aaaparticles.debug");
     private static final int DEBUG_KEY = InputConstants.KEY_F;
     private static final ResourceLocation DEBUG_PARTICLE = ResourceLocation.fromNamespaceAndPath(AAAParticles.MOD_ID, "debug");
-    private static final ResourceLocation DISTORTION_PARTICLE = ResourceLocation.fromNamespaceAndPath(AAAParticles.MOD_ID, "simple_distortion");
+    private static final ResourceLocation AGUAMENTI = ResourceLocation.fromNamespaceAndPath(AAAParticles.MOD_ID, "aguamenti");
 
     public void registerDebugHooks() {
         if (!DEBUG_ENABLED) {
@@ -71,7 +71,7 @@ public enum Debug {
             return;
         }
 
-        var efk = Screen.hasControlDown() ? DISTORTION_PARTICLE : DEBUG_PARTICLE;
+        var efk = Screen.hasControlDown() ? AGUAMENTI : DEBUG_PARTICLE;
 
         Optional.ofNullable(mc.crosshairPickEntity).map(Entity::getId)
                 .ifPresent(eid -> {
@@ -94,7 +94,7 @@ public enum Debug {
             return;
         }
         var type = Math.random() <= 0.5 ? ParticleEmitter.Type.FIRST_PERSON_MAINHAND : ParticleEmitter.Type.FIRST_PERSON_OFFHAND;
-        Optional.ofNullable(EffectRegistry.get(DISTORTION_PARTICLE)).ifPresent(effek -> {
+        Optional.ofNullable(EffectRegistry.get(AGUAMENTI)).ifPresent(effek -> {
             var emitter = effek.play(type);
             emitter.setPosition(0, 0.5F, 0);
             emitter.setScale(0.1F, 0.1F, 0.1F);
