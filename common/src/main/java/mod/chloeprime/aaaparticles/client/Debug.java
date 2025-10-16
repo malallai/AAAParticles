@@ -18,7 +18,10 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.Vec2;
+import net.minecraft.world.phys.Vec3;
 import org.apache.logging.log4j.LogManager;
+import org.joml.Vector3d;
 
 import java.lang.ref.WeakReference;
 import java.util.Objects;
@@ -33,8 +36,10 @@ public enum Debug {
     private static final int DEBUG_KEY = InputConstants.KEY_F;
     private static final ResourceLocation DEBUG_PARTICLE = ResourceLocation.fromNamespaceAndPath(AAAParticles.MOD_ID, "debug");
     private static final ResourceLocation AGUAMENTI = ResourceLocation.fromNamespaceAndPath(AAAParticles.MOD_ID, "aguamenti");
+    private static final ResourceLocation PIOU = ResourceLocation.fromNamespaceAndPath(AAAParticles.MOD_ID, "piou");
 
     public void registerDebugHooks() {
+        System.out.println("AAAParticles debug hooks " + (DEBUG_ENABLED ? "enabled" : "disabled"));
         if (!DEBUG_ENABLED) {
             return;
         }
@@ -53,6 +58,10 @@ public enum Debug {
         }
         var mc = Minecraft.getInstance();
         if (keyCode == InputConstants.KEY_R) {
+            if (Screen.hasControlDown()) {
+                EffectRegistry.clearAllPlaying();
+                return;
+            }
             LogManager.getLogger().info("ResDomains = " + mc.getResourceManager().getNamespaces());
             return;
         }
@@ -71,7 +80,7 @@ public enum Debug {
             return;
         }
 
-        var efk = Screen.hasControlDown() ? AGUAMENTI : DEBUG_PARTICLE;
+        var efk = Screen.hasControlDown() ? PIOU : DEBUG_PARTICLE;
 
         Optional.ofNullable(mc.crosshairPickEntity).map(Entity::getId)
                 .ifPresent(eid -> {
@@ -94,7 +103,7 @@ public enum Debug {
             return;
         }
         var type = Math.random() <= 0.5 ? ParticleEmitter.Type.FIRST_PERSON_MAINHAND : ParticleEmitter.Type.FIRST_PERSON_OFFHAND;
-        Optional.ofNullable(EffectRegistry.get(AGUAMENTI)).ifPresent(effek -> {
+        Optional.ofNullable(EffectRegistry.get(PIOU)).ifPresent(effek -> {
             var emitter = effek.play(type);
             emitter.setPosition(0, 0.5F, 0);
             emitter.setScale(0.1F, 0.1F, 0.1F);

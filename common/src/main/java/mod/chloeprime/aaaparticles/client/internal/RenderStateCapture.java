@@ -23,7 +23,7 @@ public class RenderStateCapture {
 
     public static RenderTarget create() {
         var main = RenderUtil.MC.getMainRenderTarget();
-        var result = new TextureTarget(main.width, main.height, true, Minecraft.ON_OSX);
+        var result = new TextureTarget(main.width, main.height, true);
         TRACKED_FBS.add(result);
         return result;
     }
@@ -36,9 +36,9 @@ public class RenderStateCapture {
         AAAParticles.LOGGER.info("Initializing framebuffers of {}", RenderStateCapture.class.getSimpleName());
     }
 
-    public static void onResize(int width, int height, boolean onOsx) {
+    public static void onResize(int width, int height) {
         for (var fb : TRACKED_FBS) {
-            fb.resize(width, height, onOsx);
+            fb.resize(width, height);
         }
     }
 

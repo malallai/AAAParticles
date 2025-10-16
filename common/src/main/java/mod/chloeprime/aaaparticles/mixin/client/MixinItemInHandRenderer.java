@@ -13,7 +13,13 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.ItemInHandRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.ItemRenderer;
+import net.minecraft.client.renderer.item.ItemStackRenderState;
+import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Display;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -33,7 +39,6 @@ import static mod.chloeprime.aaaparticles.client.render.RenderUtil.copyCurrentDe
 @Mixin(value = ItemInHandRenderer.class, priority = 1005)
 public class MixinItemInHandRenderer implements EffekFpvRenderer {
     @Shadow @Final private Minecraft minecraft;
-    @Shadow @Final private ItemRenderer itemRenderer;
     @Unique private final EnumMap<InteractionHand, RenderStateCapture> aaaParticles$captures = new EnumMap<>(InteractionHand.class);
     @Unique private final boolean aaaParticles$DISABLE_FPV_RENDERING = Boolean.getBoolean("mod.chloeprime.aaaparticles.disableFpvRendering");
 
@@ -75,7 +80,7 @@ public class MixinItemInHandRenderer implements EffekFpvRenderer {
             return;
         }
         var oldProjection = RenderSystem.getProjectionMatrix();
-        var oldVertexSort = RenderSystem.getVertexSorting();
+        var oldVertexSort = RenderSystem.getProjectionType();
         try {
             var camera = minecraft.gameRenderer.getMainCamera();
             aaaParticles$captures.forEach((hand, capture) -> {
@@ -87,11 +92,15 @@ public class MixinItemInHandRenderer implements EffekFpvRenderer {
                         case LEFT -> ItemDisplayContext.FIRST_PERSON_LEFT_HAND;
                         case RIGHT -> ItemDisplayContext.FIRST_PERSON_RIGHT_HAND;
                     };
+                    boolean left = (arm == HumanoidArm.LEFT);
+
                     var poseStack = capture.pose;
                     poseStack.pushPose();
 
-                    var model = itemRenderer.getModel(capture.item, player.level(), player, player.getId() + tran.ordinal());
-                    ItemTransformHooks.applyItemTransform(poseStack, model, tran, arm == HumanoidArm.LEFT);
+                    ItemStackRenderState state = new ItemStackRenderState();
+                    minecraft.getItemModelResolver().updateForLiving(state, capture.item, tran, left, player); // ← new API
+
+                    ItemTransformHooks.applyItemTransform(poseStack, state, tran, arm == HumanoidArm.LEFT);
                     poseStack.translate(-0.5, -0.5, -0.5);
                     EffekRenderer.onRenderHand(partial, hand, poseStack, capture.projection, camera);
 

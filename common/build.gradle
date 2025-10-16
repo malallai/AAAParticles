@@ -32,8 +32,14 @@ publishing {
     // See https://docs.gradle.org/current/userguide/publishing_maven.html for information on how to set up publishing.
     repositories {
         maven {
-            name = "Chloe_Maven"
-            url = "https://maven.chloeprime.cn:4080/releases/"
+            name = "reposilite-private"
+            url = project.uri("https://reposilite.lacaleche.cc/private")
+            credentials {
+                username = System.getenv("REPOSILITE_TOKEN_NAME")
+                        ?: providers.gradleProperty("lc.reposilite.publish.name").orNull
+                password = System.getenv("REPOSILITE_TOKEN_SECRET")
+                        ?: providers.gradleProperty("lc.reposilite.publish.token").orNull
+            }
         }
     }
 }

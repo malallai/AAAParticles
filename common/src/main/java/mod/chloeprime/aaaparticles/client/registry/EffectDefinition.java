@@ -9,11 +9,15 @@ import net.minecraft.resources.ResourceLocation;
 import org.apache.commons.lang3.mutable.MutableInt;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
+import org.lwjgl.opengl.GL43;
 
 import java.io.Closeable;
 import java.util.*;
 import java.util.random.RandomGenerator;
 import java.util.stream.Stream;
+import static org.lwjgl.opengl.GL11.*;
+import static org.lwjgl.opengl.GL13.*;
+import static org.lwjgl.opengl.GL33.*;
 
 /**
  * An effect wrapper with a registry name,

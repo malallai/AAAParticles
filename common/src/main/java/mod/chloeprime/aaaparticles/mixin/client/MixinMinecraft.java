@@ -31,12 +31,11 @@ public abstract class MixinMinecraft implements ReloadTrackable, Executor {
     @Inject(method = "resizeDisplay", at = @At("RETURN"))
     private void resizeCapturedDepthBuffer(CallbackInfo ci) {
         if (aaa_particles$constructed) {
-            RenderStateCapture.onResize(window.getWidth(), window.getHeight(), ON_OSX);
+            RenderStateCapture.onResize(window.getWidth(), window.getHeight());
         }
     }
 
     @Shadow @Final private Window window;
-    @Shadow @Final public static boolean ON_OSX;
 
     private @Unique boolean aaa_particles$constructed;
     private final @Unique AtomicInteger aaa_particles$myReloadTracker = new AtomicInteger();

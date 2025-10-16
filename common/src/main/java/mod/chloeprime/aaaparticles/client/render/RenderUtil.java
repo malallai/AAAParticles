@@ -131,7 +131,7 @@ public class RenderUtil {
 
     @SuppressWarnings("SameParameterValue")
     private static void refreshFrameBuffer(RenderTarget fb) {
-        RenderUtil.runPixelStoreCodeHealthily(() -> fb.resize(fb.width, fb.height, Minecraft.ON_OSX));
+        RenderUtil.runPixelStoreCodeHealthily(() -> fb.resize(fb.width, fb.height));
     }
 
     public static final Minecraft MC = Minecraft.getInstance();

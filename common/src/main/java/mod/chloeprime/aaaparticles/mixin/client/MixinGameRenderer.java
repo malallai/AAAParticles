@@ -21,15 +21,7 @@ public class MixinGameRenderer {
     @Inject(method = "renderLevel",
             at = @At(value = "FIELD", opcode = Opcodes.GETFIELD, target = "Lnet/minecraft/client/renderer/GameRenderer;renderHand:Z"))
     private void beforeRenderHand(DeltaTracker deltaTracker, CallbackInfo ci) {
-        if (!RenderContext.renderLevelAfterHand()) {
-            EffekRenderer.renderWorldEffeks(deltaTracker, renderHand, itemInHandRenderer);
-        }
+        EffekRenderer.renderWorldEffeks(deltaTracker, renderHand, itemInHandRenderer);
     }
 
-    @Inject(method = "renderLevel", at = @At("TAIL"))
-    private void renderLevelTail(DeltaTracker deltaTracker, CallbackInfo ci) {
-        if (RenderContext.renderLevelAfterHand()) {
-            EffekRenderer.renderWorldEffeks(deltaTracker, renderHand, itemInHandRenderer);
-        }
-    }
 }
